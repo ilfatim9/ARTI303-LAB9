@@ -1,41 +1,59 @@
-# ARTI303-LAB9- Output
-Task 1
+# ARTI 303 — Lab 09
 
-73 ?- consult(['c:/Users/fatim/Downloads/boolean.pl']).
+## Task 1 — Area and perimeter
+
+```text
+?- square(4, Area, Perimeter).
+Area = Perimeter,
+Perimeter = 16.
+
+?- rectangle(5, 3, Area, Perimeter).
+Area = 15,
+Perimeter = 16.
+
+?- triangle(3, 4, 4, 5, Area, Perimeter).
+Area = 6.0,
+Perimeter = 12.
+```
+
+## Task 2 — Login
+
+### Successful login
+
+```text
+?- login.
+Username: user1.
+Password: pass123.
+Login Successful
 true.
+```
 
-74 ?- boolean(0, 0, R).
-R = 1.
+### Retry then success
 
-75 ?- boolean(0, 1, R).
-R = 0.
-
-76 ?- boolean(1, 0, R).
-R = 0.
-
-77 ?- boolean(1, 1, R).
-R = 1.
-
-78 ?- boolean(A, B, R).
-A = B, B = 0,
-R = 1 
-Unknown action: C (h for help)
-Action? ;
-A = R, R = 0,
-B = 1 ;
-A = 1,
-B = R, R = 0 ;
-A = B, B = R, R = 1.
-
-Task 2
-
-
-79 ?- consult(['c:/Users/fatim/Downloads/lab9_tasks.pl']).
+```text
+?- login.
+Username: user1.
+Password: wrong.
+Login Unsuccessful
+Username: user1.
+Password: pass123.
+Login Successful
 true.
+```
 
-80 ?- sumlist([1,2,5,7], Sum).
-Sum = 15.
+### Three unsuccessful attempts
 
-81 ?- sumlist([], Sum).
-Sum = 0.
-
+```text
+?- login.
+Username: user1.
+Password: wrong.
+Login Unsuccessful
+Username: user1.
+Password: wrong.
+Login Unsuccessful
+Username: user1.
+Password: wrong.
+Login Unsuccessful
+Sorry, you exceeded the maximum number of attempts, try again later.
+true.
+```

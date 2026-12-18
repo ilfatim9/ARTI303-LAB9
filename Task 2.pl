@@ -1,17 +1,22 @@
-% Task 2: Sum the numbers in a list.
+% ARTI 303 - Lab 09, Task 2
+% Sample account for testing the login task.
+user(user1, pass123).
 
-% Base case: the empty list has sum zero.
-sumlist([], 0).
+login :-
+    try_login(3).
 
-% Sum the tail first, then add the head.
-sumlist([H|T], Sum) :-
-    sumlist(T, TailSum),
-    Sum is H + TailSum.
+try_login(0) :-
+    writeln('Sorry, you exceeded the maximum number of attempts, try again later.').
 
-/* Test queries:
-?- sumlist([1,2,5,7], Sum).
-Sum = 15.
-
-?- sumlist([], Sum).
-Sum = 0.
-*/
+try_login(AttemptsLeft) :-
+    AttemptsLeft > 0,
+    write('Username: '),
+    read(Username),
+    write('Password: '),
+    read(Password),
+    (   user(Username, Password)
+    ->  writeln('Login Successful')
+    ;   writeln('Login Unsuccessful'),
+        NextAttempt is AttemptsLeft - 1,
+        try_login(NextAttempt)
+    ).

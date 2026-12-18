@@ -1,17 +1,15 @@
-% Task 2: Sum the numbers in a list.
+% ARTI 303 - Lab 09, Task 1
+% Calculate the area and perimeter of each shape.
 
-% Base case: the empty list has sum zero.
-sumlist([], 0).
+square(Side, Area, Perimeter) :-
+    Area is Side * Side,
+    Perimeter is Side * 4.
 
-% Sum the tail first, then add the head.
-sumlist([H|T], Sum) :-
-    sumlist(T, TailSum),
-    Sum is H + TailSum.
+rectangle(Length, Width, Area, Perimeter) :-
+    Area is Length * Width,
+    Perimeter is 2 * (Length + Width).
 
-/* Test queries:
-?- sumlist([1,2,5,7], Sum).
-Sum = 15.
-
-?- sumlist([], Sum).
-Sum = 0.
-*/
+% Height corresponds to Base; SideB and SideC are the other sides.
+triangle(Base, Height, SideB, SideC, Area, Perimeter) :-
+    Area is Base * Height * 0.5,
+    Perimeter is Base + SideB + SideC.
